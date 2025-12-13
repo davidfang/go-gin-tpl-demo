@@ -1,0 +1,11 @@
+{{define "body"}}
+<div style="display:flex">
+    <aside style="width:200px;background:#eee">
+        <p>Admin Menu</p>
+    </aside>
+
+    <section style="flex:1">
+        {{template "content" .}}
+    </section>
+</div>
+{{end}}
