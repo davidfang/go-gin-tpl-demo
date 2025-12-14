@@ -31,6 +31,9 @@ func Render(
 
 	tpl := template.Must(template.ParseFiles(files...))
 
+
+	
+
 	c.Status(http.StatusOK)
 	c.Header("Content-Type", "text/html; charset=utf-8")
 
@@ -50,32 +53,17 @@ func expandGlob(patterns ...string) []string {
 	}
 	return files
 }
-func Render2(
-	c *gin.Context,
-	layout string, // frontend / admin
-	page string, // pages/xxx.html
-	data gin.H,
-) {
-	if data == nil {
-		data = gin.H{}
-	}
-
-	// layout 决定 body 模板
-	switch layout {
-	case "frontend":
-		data["__layout"] = "layouts/frontend.html"
-	case "admin":
-		data["__layout"] = "layouts/admin.html"
-	}
-
-	c.HTML(http.StatusOK, "base", data)
-}
 
 func main() {
 	r := gin.Default()
 	r.GET("/home", func(c *gin.Context) {
 		Render(c, "frontend", "pages/home.html", gin.H{
 			"Title": "首页",
+		})
+	})
+	r.GET("/article", func(c *gin.Context) {
+		Render(c, "frontend", "pages/article.html", gin.H{
+			"Title": "文章",
 		})
 	})
 
