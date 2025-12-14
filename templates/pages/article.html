@@ -1,4 +1,17 @@
-{{define "content"}}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Title}}</title>
+</head>
+<body>
+    {{template "header.html" .}}
+
+<main>
 <h2>文章</h2>
 <p>这是前台文章页面</p>
-{{end}}
+</main>
+
+{{template "footer.html" .}}
+</body>
+</html>
